@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111114">
+  <title>BOARDVERSE ULTIMATE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">BOARD<span>VERSE</span></a>
+    <nav>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#about">À propos</a>
+    </nav>
+    <button id="themeBtn" class="theme-btn">☀️</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">L'ENCYCLOPÉDIE DU JEU</span>
+        <h1>ENTRE DANS<br>LE <span>BOARDVERSE.</span></h1>
+        <p>Découvre les meilleurs jeux de société, leurs règles et leurs univers.</p>
+        <a class="main-btn" href="#catalogue">Explorer les jeux ↓</a>
+      </div>
+      <div class="hero-decoration">🎲</div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="totalGames">0</strong><span>JEUX</span></div>
+      <div><strong id="totalCategories">0</strong><span>CATÉGORIES</span></div>
+      <div><strong id="totalFavorites">0</strong><span>FAVORIS</span></div>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BIBLIOTHÈQUE</span>
+          <h2>Explorer les jeux</h2>
+        </div>
+        <button id="addBtn" class="outline-btn">＋ Ajouter un jeu</button>
+      </div>
+
+      <input id="searchInput" type="search"
+        placeholder="🔎 Rechercher un jeu...">
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Tous">Tous</button>
+        <button class="filter" data-category="Stratégie">Stratégie</button>
+        <button class="filter" data-category="Famille">Famille</button>
+        <button class="filter" data-category="Cartes">Cartes</button>
+        <button class="filter" data-category="Ambiance">Ambiance</button>
+        <button class="filter" data-category="Réflexion">Réflexion</button>
+        <button class="filter" data-category="Favoris">♥ Favoris</button>
+      </div>
+
+      <div id="gameGrid" class="game-grid"></div>
+      <p id="emptyMessage" class="empty" hidden>Aucun jeu trouvé.</p>
+    </section>
+
+    <section class="about" id="about">
+      <span class="eyebrow">BOARDVERSE ULTIMATE</span>
+      <h2>Le jeu commence ici.</h2>
+      <p>Un catalogue pour découvrir, comparer et comprendre les jeux de société.</p>
+    </section>
+  </main>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <button class="close" data-close="detailModal">✕</button>
+      <span id="detailCategory" class="eyebrow"></span>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDescription"></p>
+      <div class="details-info" id="detailInfo"></div>
+      <h3>Comment jouer ?</h3>
+      <p id="detailRules"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <button class="close" data-close="addModal">✕</button>
+      <h2>Ajouter un jeu</h2>
+      <form id="addForm">
+        <input id="newName" placeholder="Nom du jeu" required>
+        <select id="newCategory">
+          <option>Stratégie</option>
+          <option>Famille</option>
+          <option>Cartes</option>
+          <option>Ambiance</option>
+          <option>Réflexion</option>
+        </select>
+        <input id="newPlayers" placeholder="Joueurs (ex : 2 à 4)" required>
+        <input id="newDuration" placeholder="Durée (ex : 30 min)" required>
+        <input id="newAge" placeholder="Âge minimum (ex : 8 ans)" required>
+        <textarea id="newDescription" placeholder="Description" required></textarea>
+        <textarea id="newRules" placeholder="Règles du jeu" required></textarea>
+        <button class="main-btn" type="submit">Enregistrer le jeu</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>© 2026 BOARDVERSE ULTIMATE — TOUS LES JEUX ONT LEUR HISTOIRE.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
